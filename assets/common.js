@@ -232,3 +232,13 @@ export function versionBanner(data, file) {
   const shown = v === undefined || v === null ? '없음' : String(v);
   return banner('warning', `${file}의 데이터 버전(schemaVersion ${shown})이 이 화면이 아는 버전(${KNOWN_SCHEMA})과 달라요. 아는 칸만 보여줘요.`);
 }
+
+// ---------- 서비스워커 (오프라인 화면) ----------
+// 주소는 이 파일 위치 기준: assets/common.js → ../sw.js (목록, projects/<id>/, project-template.html 어디서 읽혀도 같다).
+// 지원하지 않거나 http(로컬호스트 제외)이거나 등록에 실패해도 화면은 그대로 그린다.
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register(new URL('../sw.js', import.meta.url)).catch((e) => {
+    console.warn('서비스워커 등록 실패', e);
+  });
+}
